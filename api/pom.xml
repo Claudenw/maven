@@ -47,6 +47,7 @@
 
   <properties>
     <project.directory>api</project.directory>
+    <rat.skip>true</rat.skip>
   </properties>
 
   <profiles>

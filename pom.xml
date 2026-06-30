@@ -175,6 +175,7 @@ under the License.
 
     <!-- Set as system property in surefire/failsafe to propagate to tests and IT Verifier -->
     <toolboxVersion>0.14.1</toolboxVersion>
+    <rat.skip>false</rat.skip>
   </properties>
 
   <!--bootstrap-start-comment-->
@@ -810,29 +811,16 @@ under the License.
         <plugin>
           <groupId>org.apache.rat</groupId>
           <artifactId>apache-rat-plugin</artifactId>
-          <version>0.18</version><!-- Remove if correct version comes from parent -->
+          <version>0.18</version>
+          <!-- Remove if correct version comes from parent -->
           <configuration>
             <inputExcludeStds>
-              <exclude>ALL</exclude>
+              <pattern>ALL</pattern>
             </inputExcludeStds>
             <inputExcludeParsedScm>GIT</inputExcludeParsedScm>
-            <inputExcludes>
-              <exclude>Jenkinsfile</exclude>
-              <exclude>**/.gitattributes</exclude>
-              <exclude>src/main/resources/META-INF/services</exclude>
-              <exclude>src/test/resources*/**</exclude>
-              <exclude>src/test/projects</exclude>
-              <exclude>src/test/remote-repo</exclude>
-              <exclude>its</exclude>
-              <exclude>**/*.odg</exclude>
-              <exclude>**/*.svg</exclude>
-              <exclude>.asf.yaml</exclude>
-              <exclude>.jbang</exclude>
-              <!--
-                ! Excluded the license files itself cause they do not have a license of themselves.
-              -->
-              <exclude>src/main/appended-resources/licenses/**</exclude>
-            </inputExcludes>
+            <inputExcludeFile>./.rat/excludes.txt</inputExcludeFile>
+            <excludeSubProjects>false</excludeSubProjects>
+            <skip>${rat.skip}</skip>
           </configuration>
         </plugin>
       </plugins>

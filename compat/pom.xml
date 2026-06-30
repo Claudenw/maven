@@ -48,6 +48,7 @@ under the License.
 
   <properties>
     <project.directory>compat</project.directory>
+    <rat.skip>true</rat.skip>
   </properties>
 
 </project>

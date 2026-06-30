@@ -44,5 +44,6 @@ under the License.
 
   <properties>
     <project.directory>impl</project.directory>
+    <rat.skip>true</rat.skip>
   </properties>
 </project>

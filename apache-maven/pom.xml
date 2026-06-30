@@ -405,4 +405,8 @@ under the License.
       </build>
     </profile>
   </profiles>
+
+  <properties>
+    <rat.skip>true</rat.skip>
+  </properties>
 </project>
